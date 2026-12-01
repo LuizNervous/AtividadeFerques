@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Todos os Exercícios (01 a 19) - Para Copiar</title>
+<style>
+  :root { --bg: #f8f9fa; --card: #ffffff; --text: #111111; --border: #d0d7de; --code-bg: #f4f6f8; --font-size: 22px; }
+  body.dark { --bg: #121212; --card: #1e1e1e; --text: #f1f1f1; --border: #333333; --code-bg: #161616; }
+  body { margin: 0; padding: 24px; background: var(--bg); color: var(--text); font-family: Arial, sans-serif; }
+  .toolbar { position: sticky; top: 0; z-index: 10; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; margin-bottom: 24px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+  .toolbar h1 { margin: 0; font-size: 20px; }
+  .controls { display: flex; gap: 8px; }
+  button { padding: 8px 14px; font-size: 16px; font-weight: bold; cursor: pointer; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); color: var(--text); }
+  .card { background: var(--card); border: 2px solid var(--border); border-radius: 10px; padding: 20px; margin-bottom: 28px; page-break-inside: avoid; }
+  .card.done { opacity: 0.45; }
+  .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+  .card-header h2 { margin: 0; font-size: 22px; }
+  .check { font-size: 16px; cursor: pointer; user-select: none; }
+  pre { margin: 0; padding: 18px; background: var(--code-bg); border-radius: 8px; overflow-x: auto; }
+  code { font-family: Consolas, "Cascadia Mono", "Courier New", monospace; font-size: var(--font-size); line-height: 1.85; letter-spacing: 0.5px; }
+  @media print { .toolbar, .check { display: none; } body { padding: 0; background: #fff; } }
+</style>
+</head>
+<body>
+  <div class="toolbar">
+    <h1>Lista de Exercícios (01 a 19)</h1>
+    <div class="controls">
+      <button onclick="changeSize(-2)">A-</button>
+      <button onclick="changeSize(2)">A+</button>
+      <button onclick="document.body.classList.toggle('dark')">Claro / Escuro</button>
+    </div>
+  </div>
+  <section class="card" id="ex01">
+    <div class="card-header">
+      <h2>Exercício 01</h2>
+      <label class="check"><input type="checkbox" onchange="toggleDone(this)"> Copiado</label>
+    </div>
+    <pre><code>let c1 = prompt("Conceito do 1º trimestre (A, B, C ou D):").toUpperCase();
+let c2 = prompt("Conceito do 2º trimestre (A, B, C ou D):").toUpperCase();
+let c3 = prompt("Conceito do 3º trimestre (A, B, C ou D):").toUpperCase();
+
+let f1 = Number(prompt("Frequência do 1º trimestre (0 a 100):"));
+let f2 = Number(prompt("Frequência do 2º trimestre (0 a 100):"));
+let f3 = Number(prompt("Frequência do 3º trimestre (0 a 100):"));
+
+let valores = { A: 3, B: 2, C: 1, D: 0 };
+let mediaConceito = (valores[c1] + valores[c2] + valores[c3]) / 3;
+let mediaFreq = (f1 + f2 + f3) / 3;
+
+if (mediaConceito &gt;= 1 &amp;&amp; mediaFreq &gt;= 75) {
+    alert("Aprovado em LAEC");
+} else {
+    alert("Reprovado em LAEC");
+}</code></pre>
+  </section>
+  <section class="card" id="ex02">
+    <div class="card-header">
+      <h2>Exercício 02</h2>
+      <label class="check"><input type="checkbox" onchange="toggleDone(this)"> Copiado</label>
+    </div>
+    <pre><code>let frase = prompt("Digite uma frase:").toLowerCase();
+let vogais = "";
+let consoantes = "";
+
+for (let i = 0; i &lt; frase.length; i++) {
+    let letra = frase[i];
+    if ("aeiouáéíóúâêôãõ".includes(letra)) {
+        vogais += letra;
+    } else if ((letra &gt;= "a" &amp;&amp; letra &lt;= "z") || letra === "ç") {
+        consoantes += letra;
+    }
+}
+
+alert("Vogais: " + vogais);
+alert("Consoantes: " + consoantes);</code></pre>
+  </section>
+  <section class="card" id="ex03">
+    <div class="card-header">
+      <h2>Exercício 03</h2>
+      <label class="check"><input type="checkbox" onchange="toggleDone(this)"> Copiado</label>
+    </div>
+    <pre><code>let n1 = Number(prompt("Digite o primeiro número:"));
+let n2 = Number(prompt("Digite o segundo número:"));
+
+let soma = n1 + n2;
+let prod = n1 * (n2 ** 2);
+let quad1 = n1 ** 2;
+let raiz = Math.sqrt((n1 ** 2) + (n2 ** 2));
+let seno = Math.sin(n1 - n2);
+
+alert(
+    "a) Soma: " + soma +
+    "\nb) Produto do 1º pelo quadrado do 2º: " + prod +
+    "\nc) Quadrado do 1º: " + quad1 +
+    "\nd) Raiz da soma dos quadrados: " + raiz +
+    "\ne) Seno da diferença: " + seno
+);</code></pre>
+  </section>
+  <section class="card" id="ex04">
+    <div class="card-header">
+      <h2>Exercício 04</h2>
+      <label class="check"><input type="checkbox" onchange="toggleDone(this)"> Copiado</label>
+    </div>
+    <pre><code>let v1 = Number(prompt("Digite o primeiro valor:"));
+let op = prompt("Digite o operador (+, -, *, /):");
+let v2 = Number(prompt("Digite o segundo valor:"));
+let res;
+
+if (op === "+") {
+    res = v1 + v2;
+} else if (op === "-") {
+    res = v1 - v2;
+} else if (op === "*") {
+    res = v1 * v2;
+} else if (op === "/") {
+    res = v1 / v2;
+}
+
+alert(v1 + " " + op + " " + v2 + " = " + res);</code></pre>
+  </section>
+  <section class="card" id="ex05">
+    <div class="card-header">
+      <h2>Exercício 05</h2>
+      <label class="check"><input type="checkbox" onchange="toggleDone(this)"> Copiado</label>
+    </div>
+    <pre><code>function escolherOpcao() {
+    return prompt(
+        "Opções de pagamento:\n" +
+        "a) À vista com 10% de desconto\n" +
+        "b) Em 2 vezes (preço da etiqueta)\n" +
+        "c) De 3 até 10 vezes com 3% de juros ao mês (acima de R$ 100,00)\n" +
+        "Escolha a opção (a, b ou c):"
+    ).toLowerCase();
+}
+
+function opcaoA(total) {
+    let valor = total * 0.90;
+    alert("Total à vista: R$ " + valor.toFixed(2));
+}
+
+function opcaoB(total) {
+    let parcela = total / 2;
+    alert("2x de R$ " + parcela.toFixed(2) + " (Total: R$ " + total.toFixed(2) + ")");
+}
+
+function opcaoC(total) {
+    if (total &lt;= 100) {
+        alert("Opção válida somente para compras acima de R$ 100,00.");
+        return;
+    }
+    let parcelas = Number(prompt("Número de parcelas (3 a 10):"));
+    let totalFinal = total * Math.pow(1.03, parcelas);
+    let valorParcela = totalFinal / parcelas;
+    alert(parcelas + "x de R$ " + valorParcela.toFixed(2) + " (Total: R$ " + totalFinal.toFixed(2) + ")");
+}
+
+let total = Number(prompt("Digite o total gasto:"));
+let opcao = escolherOpcao();
+
+if (opcao === "a") {
+    opcaoA(total);
+} else if (opcao === "b") {
+    opcaoB(total);
+} else if (opcao === "c") {
+    opcaoC(total);
+} else {
+    alert("Opção inválida.");
+}</code></pre>
+  </section>
+  <section class="card" id="ex06">
+    <div class="card-header">
+      <h2>Exercício 06</h2>
+      <label class="check"><input type="checkbox" onchange="toggleDone(this)"> Copiado</label>
+    </div>
+    <pre><code>let salario = Number(prompt("Digite o salário:"));
+let tempo = Number(prompt("Digite o tempo de serviço (em anos):"));
+let bonus;
+
+if (tempo &gt;= 6) {
+    bonus = salario * 0.20;
+} else {
+    bonus = salario * 0.10;
+}
+
+alert("Valor do bônus: R$ " + bonus.toFixed(2));</code></pre>
+  </section>
+  <section class="card" id="ex07">
+    <div class="card-header">
+      <h2>Exercício 07</h2>
+      <label class="check"><input type="checkbox" onchange="toggleDone(this)"> Copiado</label>
+    </div>
+    <pre><code>let n = Number(prompt("Digite um número:"));
+let pares = [];
+let impares = [];
+let mult3 = [];
+let mult4 = [];
+let mult5 = [];
+
+for (let i = n; i &lt;= n + 1000; i++) {
+    if (i % 2 === 0) pares.push(i);
+    else impares.push(i);
+    if (i % 3 === 0) mult3.push(i);
+    if (i % 4 === 0) mult4.push(i);
+    if (i % 5 === 0) mult5.push(i);
+}
+
+alert("Pares: " + pares.join(", "));
+alert("Ímpares: " + impares.join(", "));
+alert("Múltiplos de 3: " + mult3.join(", "));
+alert("Múltiplos de 4: " + mult4.join(", "));
+alert("Múltiplos de 5: " + mult5.join(", "));</code></pre>
+  </section>
+  <section class="card" id="ex08">
+    <div class="card-header">
+      <h2>Exercício 08</h2>
+      <label class="check"><input type="checkbox" onchange="toggleDone(this)"> Copiado</label>
+    </div>
+    <pre><code>let n = Number(prompt("Digite um número maior que zero:"));
+let opcao = prompt("Escolha: pares, impares ou multiplos5").toLowerCase();
+let lista = [];
+
+for (let i = 0; i &lt;= n; i++) {
+    if (opcao === "pares" &amp;&amp; i % 2 === 0) lista.push(i);
+    if (opcao === "impares" &amp;&amp; i % 2 !== 0) lista.push(i);
+    if (opcao === "multiplos5" &amp;&amp; i % 5 === 0) lista.push(i);
+}
+
+if (lista.length &gt; 0) {
+    alert(lista.join(", "));
+} else {
+    alert("Para esse grupo de números não foi possível apresentar os valores.");
+}</code></pre>
+  </section>
+  <section class="card" id="ex09">
+    <div class="card-header">
+      <h2>Exercício 09</h2>
+      <label class="check"><input type="checkbox" onchange="toggleDone(this)"> Copiado</label>
+    </div>
+    <pre><code>let fib = [1, 1];
+
+for (let i = 2; i &lt; 30; i++) {
+    fib.push(fib[i - 1] + fib[i - 2]);
+}
+
+alert("Fibonacci (30 termos):\n" + fib.join(", "));</code></pre>
+  </section>
+  <section class="card" id="ex10">
+    <div class="card-header">
+      <h2>Exercício 10</h2>
+      <label class="check"><input type="checkbox" onchange="toggleDone(this)"> Copiado</label>
+    </div>
+    <pre><code>let n = Number(prompt("Digite um número maior que zero:"));
+let opcao = prompt("Escolha: pares, impares ou multiplos6").toLowerCase();
+let lista = [];
+
+for (let i = 1; i &lt;= n; i++) {
+    if (opcao === "pares" &amp;&amp; i % 2 === 0) lista.push(i);
+    if (opcao === "impares" &amp;&amp; i % 2 !== 0) lista.push(i);
+    if (opcao === "multiplos6" &amp;&amp; i % 6 === 0) lista.push(i);
+}
+
+if (lista.length &gt; 0) {
+    alert(lista.join(", "));
+} else {
+    alert("Para esse grupo de números não foi possível apresentar os valores.");
+}</code></pre>
+  </section>
+  <section class="card" id="ex11">
+    <div class="card-header">
+      <h2>Exercício 11</h2>
+      <label class="check"><input type="checkbox" onchange="toggleDone(this)"> Copiado</label>
+    </div>
+    <pre><code>let cont = 0;
+
+for (let i = 1; i &lt;= 50; i++) {
+    let n = Number(prompt("Digite o " + i + "º número:"));
+    if (n &gt;= 30 &amp;&amp; n &lt;= 90) {
+        cont++;
+    }
+}
+
+alert("Números entre 30 e 90: " + cont);</code></pre>
+  </section>
+  <section class="card" id="ex12">
+    <div class="card-header">
+      <h2>Exercício 12</h2>
+      <label class="check"><input type="checkbox" onchange="toggleDone(this)"> Copiado</label>
+    </div>
+    <pre><code>let horas = Number(prompt("Digite o valor em horas:"));
+let minutos = horas * 60;
+let segundos = horas * 3600;
+
+alert("Minutos: " + minutos + "\nSegundos: " + segundos);</code></pre>
+  </section>
+  <section class="card" id="ex13">
+    <div class="card-header">
+      <h2>Exercício 13</h2>
+      <label class="check"><input type="checkbox" onchange="toggleDone(this)"> Copiado</label>
+    </div>
+    <pre><code>let somaPares = 0;
+let somaImpares = 0;
+
+for (let i = 1; i &lt;= 20; i++) {
+    let n = Number(prompt("Digite o " + i + "º número:"));
+    if (n % 2 === 0) {
+        somaPares += n;
+    } else {
+        somaImpares += n;
+    }
+}
+
+alert("Soma dos pares: " + somaPares + "\nSoma dos ímpares: " + somaImpares);</code></pre>
+  </section>
+  <section class="card" id="ex14">
+    <div class="card-header">
+      <h2>Exercício 14</h2>
+      <label class="check"><input type="checkbox" onchange="toggleDone(this)"> Copiado</label>
+    </div>
+    <pre><code>let cotacao = Number(prompt("Digite a cotação do dólar (R$):"));
+let dolares = Number(prompt("Digite a quantidade de dólares (US$):"));
+let reais = dolares * cotacao;
+
+alert("Valor em reais: R$ " + reais.toFixed(2));</code></pre>
+  </section>
+  <section class="card" id="ex15">
+    <div class="card-header">
+      <h2>Exercício 15</h2>
+      <label class="check"><input type="checkbox" onchange="toggleDone(this)"> Copiado</label>
+    </div>
+    <pre><code>let termo = Number(prompt("Digite o primeiro termo:"));
+let razao = Number(prompt("Digite a razão:"));
+let pg = [];
+
+for (let i = 0; i &lt; 30; i++) {
+    pg.push(termo);
+    termo *= razao;
+}
+
+alert("PG (30 termos):\n" + pg.join(", "));</code></pre>
+  </section>
+  <section class="card" id="ex16">
+    <div class="card-header">
+      <h2>Exercício 16</h2>
+      <label class="check"><input type="checkbox" onchange="toggleDone(this)"> Copiado</label>
+    </div>
+    <pre><code>let termo = Number(prompt("Digite o primeiro termo:"));
+let razao = Number(prompt("Digite a razão:"));
+let pa = [];
+
+for (let i = 0; i &lt; 30; i++) {
+    pa.push(termo);
+    termo += razao;
+}
+
+alert("PA (30 termos):\n" + pa.join(", "));</code></pre>
+  </section>
+  <section class="card" id="ex17">
+    <div class="card-header">
+      <h2>Exercício 17</h2>
+      <label class="check"><input type="checkbox" onchange="toggleDone(this)"> Copiado</label>
+    </div>
+    <pre><code>let a = Number(prompt("Digite o valor de a:"));
+
+if (a === 0) {
+    alert("A equação não é do segundo grau.");
+} else {
+    let b = Number(prompt("Digite o valor de b:"));
+    let c = Number(prompt("Digite o valor de c:"));
+    let delta = (b ** 2) - (4 * a * c);
+
+    if (delta &lt; 0) {
+        alert("A equação não possui raízes reais.");
+    } else if (delta === 0) {
+        let x = -b / (2 * a);
+        alert("A equação possui apenas uma raiz real: " + x);
+    } else {
+        let x1 = (-b + Math.sqrt(delta)) / (2 * a);
+        let x2 = (-b - Math.sqrt(delta)) / (2 * a);
+        alert("Duas raízes reais:\nx1 = " + x1 + "\nx2 = " + x2);
+    }
+}</code></pre>
+  </section>
+  <section class="card" id="ex18">
+    <div class="card-header">
+      <h2>Exercício 18</h2>
+      <label class="check"><input type="checkbox" onchange="toggleDone(this)"> Copiado</label>
+    </div>
+    <pre><code>let n = Number(prompt("Digite um número:"));
+let tabuada = "";
+
+if (n &gt; 0) {
+    for (let i = 1; n * i &lt; 1000; i++) {
+        tabuada += n + " x " + i + " = " + (n * i) + "\n";
+    }
+    alert(tabuada);
+} else {
+    alert("Digite um número maior que zero.");
+}</code></pre>
+  </section>
+  <section class="card" id="ex19">
+    <div class="card-header">
+      <h2>Exercício 19</h2>
+      <label class="check"><input type="checkbox" onchange="toggleDone(this)"> Copiado</label>
+    </div>
+    <pre><code>let n = Number(prompt("Digite um número:"));
+let pares = [];
+let impares = [];
+
+for (let i = n; i &lt;= n + 100; i++) {
+    if (i % 2 === 0) {
+        pares.push(i);
+    } else {
+        impares.push(i);
+    }
+}
+
+alert("Pares: " + pares.join(", "));
+alert("Ímpares: " + impares.join(", "));</code></pre>
+  </section>
+<script>
+  let size = 22;
+  function changeSize(delta) {
+    size = Math.max(14, Math.min(40, size + delta));
+    document.documentElement.style.setProperty("--font-size", size + "px");
+  }
+  function toggleDone(cb) {
+    cb.closest(".card").classList.toggle("done", cb.checked);
+  }
+</script>
+</body>
+</html>

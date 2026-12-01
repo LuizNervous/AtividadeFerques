@@ -1,26 +1,17 @@
-let c1 = prompt("Digite a sua nota do primeiro trimestre (A, B, C ou D):").toUpperCase().trim();
-let c2 = prompt("Digite a sua nota do segundo trimestre (A, B, C ou D):").toUpperCase().trim();
-let c3 = prompt("Digite a sua nota do terceiro trimestre (A, B, C ou D):").toUpperCase().trim();
+let c1 = prompt("Conceito do 1º trimestre (A, B, C ou D):").toUpperCase();
+let c2 = prompt("Conceito do 2º trimestre (A, B, C ou D):").toUpperCase();
+let c3 = prompt("Conceito do 3º trimestre (A, B, C ou D):").toUpperCase();
 
-const f = Number(prompt("Digite a sua frequência (%):"));
+let f1 = Number(prompt("Frequência do 1º trimestre (0 a 100):"));
+let f2 = Number(prompt("Frequência do 2º trimestre (0 a 100):"));
+let f3 = Number(prompt("Frequência do 3º trimestre (0 a 100):"));
 
-const valores = { A: 3, B: 2, C: 1, D: 0 };
+let valores = { A: 3, B: 2, C: 1, D: 0 };
+let mediaConceito = (valores[c1] + valores[c2] + valores[c3]) / 3;
+let mediaFreq = (f1 + f2 + f3) / 3;
 
-c1 = valores[c1] ?? 0;
-c2 = valores[c2] ?? 0;
-c3 = valores[c3] ?? 0;
-
-const peso1 = 1;
-const peso2 = 2;
-const peso3 = 3;
-const somaPesos = peso1 + peso2 + peso3;
-
-const mediaPonderada = ((c1 * peso1) + (c2 * peso2) + (c3 * peso3)) / somaPesos;
-
-const mediaMinima = 1.5;
-
-if (f >= 75 && mediaPonderada >= mediaMinima) {
-    alert(`APROVADO!\nMédia: ${mediaPonderada.toFixed(2)}\nFrequência: ${f}%`);
+if (mediaConceito >= 1 && mediaFreq >= 75) {
+    alert("Aprovado em LAEC");
 } else {
-    alert(`REPROVADO!\nMédia: ${mediaPonderada.toFixed(2)}\nFrequência: ${f}%`);
+    alert("Reprovado em LAEC");
 }
